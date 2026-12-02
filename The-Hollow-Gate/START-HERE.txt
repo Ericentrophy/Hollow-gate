@@ -1,0 +1,74 @@
+BERNELLETUTU | THE HOLLOW GATE - COMPLETE CAMPAIGN
+
+Extract the entire ZIP into a writable folder and double-click PLAY.bat. The compiled 64-bit Windows game.exe is included.
+Keep glfw3.dll alongside it. The game has one campaign and a shared character.
+
+NEW FIELD GUIDE
+F2 opens the animated guide and pauses play. Rogue-Field-Guide.png shows
+the eight animation clips rendered from the same code used in play. The innkeeper offers a lost watch light
+request. Search just across the north bridge, then bring it back. Resting
+restores HP and provisions at least two flasks, or three after the light is returned.
+The gold bearing points to the next watch-light landmark. J lists your objective.
+
+THE FIRST TRIP
+Walk east in the opening, then approach the mayor. Esc skips the opening.
+Accept the room with 1, close with E, then follow the road east. Cross either bridge and seek the ruined arch on the east bank. F1 toggles the shortcut guide.
+Your starter blade has all three active skills and four linked supports.
+WASD/arrows move. E interacts. Space strikes in your facing direction;
+click the field to aim. 1 Cleave, 2 Fireball, 3 Frost Nova. Shift dodges.
+Q consumes a potion if injured. T recalls to the inn with collected spoils.
+Wait for enemy windups; attack during recovery. Critical hits cause Shock,
+fire causes Ignite, Frost Nova chills and repeated cold hits can freeze.
+M toggles the synthesized audio. Audio is optional for play.
+
+BUILD AND CRAFT
+I opens the pack, socket editor and passive tree. Tab cycles those pages.
+Click equipment to swap it with the same slot. Drag pieces onto the 10x6
+pack or their matching equipment slot. Left/Right inspects items without
+equipping. X salvages the selected unworn item and returns socketed gems.
+Enemies drop coins, materials, herbs, gear and a crafting orb. Floor 2+
+also supplies shade seals. Walk over the drop; gear needs bag space.
+Uncollected gear left on a departed floor is lost.
+1-6 on the Pack page spend the listed orb: Normal to Magic, reroll Magic,
+Normal to Rare, reroll Rare, recolor sockets, or reroll their links.
+New Magic items have up to one prefix and one suffix. New Rare items roll
+four to six modifiers, with up to three of each. Jewellery has an implicit
+and no sockets. Inspect weapons and armour for their combat profiles and
+STR, DEX or INT requirements. Levels raise all three attributes. Passive
+branches grant extra points in their associated attribute.
+Chromatic returns mismatched gems to stock. Equip gear to gain its stats.
+Use the socket page for the inspected item: right-click removes a gem,
+then select its tile and click a matching socket. Use Fusing orbs to reroll links.
+Active and matching supports must belong to one linked group on a worn item.
+If an active gem is absent, the character uses a basic swing.
+On the passive page click a neighboring node; gain another point per level.
+Equipment, training ranks, levels and passives feed the same stat calculation.
+
+VILLAGE / ENDING
+J opens the quest journal. Visit a doorway and press E for its menu.
+Donate coins and materials at Town Hall to restore seven establishments.
+Visit neighbors for requests, prices, stock and story clues. Official
+commissions open at level 5. Full restoration grants a personal residence.
+Press U at the inn for stat training. The restored smith offers training too.
+Clearing each floor unlocks the next at the village portal. [ and ] select
+an unlocked floor. E at the eastern gate descends. Inspect the royal seal
+on floor 2, defeat the Warden on floor 3, then press E at the eastern gate.
+The ending grants a survey map. Spend it at the village gate to open a
+survey on your selected floor. Swift enemies move 35% faster. Armoured
+enemies gain 2 DEF. Survey monsters drop double materials. Clear a survey
+for a fresh map. If you leave early, collect a replacement at the inn.
+
+CHECKPOINTS
+F5 saves in the village after accepting the inn room. F9 loads at the inn.
+hollow_gate.sav appears beside game.exe. It includes character progress,
+restoration, requests and affinity, unlocked floors, ending, gear, equipped
+slots, gems, links, crafting currency, training and passive nodes.
+T returns from the dungeon before saving. Current fights are transient.
+Save manually before closing the window.
+
+SOURCE
+Open this folder in VS Code. src contains the C++20 campaign source.
+build.bat rebuilds game.exe using a 64-bit MinGW-w64 g++ installation.
+Raylib 6 headers and link libraries are included. All artwork and sound
+are generated in code. The included GLFW DLL is Raylib's Windows backend.
+

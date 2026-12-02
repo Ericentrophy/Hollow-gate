@@ -1,0 +1,102 @@
+# Comprehensive E2E verification script for The Hollow Gate remake
+press ESC
+wait 2
+
+# 1. Capture new painterly art outside The Tallow Bed Inn
+shot v2_outside_inn
+expect_near 664 780 2
+
+# 2. Check Tab Frontier Map
+press TAB
+wait 3
+shot v2_frontier_map
+press TAB
+wait 2
+
+# 3. Check Inventory, Crafting (Normal -> Magic), Sockets & Skill Tree
+press I
+wait 3
+shot v2_inventory
+press 1
+wait 2
+press TAB
+wait 2
+shot v2_sockets
+press TAB
+wait 2
+shot v2_skill_tree
+press I
+wait 2
+
+# 4. Walk east (with mark!) toward River & Wend Mill
+mark
+hold D 60
+expect_moved_min 70
+mark
+hold D 250
+expect_moved_min 250
+
+# 5. Route down River Wend path -> Survey Stone -> Wend Mill jammed weir
+rclick_world 1366 1340
+wait 550
+press E
+wait 4
+rclick_world 1412 1412
+wait 140
+press E
+wait 10
+expect_mill_restored true
+expect_bakery_open true
+shot v2_mill_restored
+
+# 6. Save checkpoint (F5), walk back to Wendmere, reload (F9), verify Bakery Hilda reopened!
+press F5
+wait 4
+rclick_world 545 786
+wait 950
+press F9
+wait 4
+expect_mill_restored true
+expect_bakery_open true
+rclick_world 545 786
+wait 300
+shot v2_bakery_reopened
+
+# 7. Travel to Greyneedle Ridge Watchtower & Boss Colossus
+rclick_world 1660 560
+wait 900
+rclick_world 1790 365
+wait 350
+shot v2_ridge_boss
+
+# 8. Travel down ridge to The Hollow Gate (2375, 898) and enter Floor 1
+rclick_world 1660 560
+wait 350
+rclick_world 1660 910
+wait 400
+rclick_world 2375 898
+wait 800
+expect_near 2375 898 20
+press E
+wait 3
+press 1
+wait 6
+expect_state dungeon
+expect_floor 1
+shot v2_dungeon_f1
+
+# 9. Test combat skills & dodge inside Floor 1, then recall (T) back to Inn
+hold D 50
+press 2
+press SPACE
+wait 20
+press 3
+press SPACE
+wait 20
+press SHIFT
+wait 25
+press T
+wait 5
+expect_state explore
+expect_near 664 780 4
+quit

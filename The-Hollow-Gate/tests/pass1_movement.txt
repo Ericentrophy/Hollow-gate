@@ -1,0 +1,89 @@
+# Pass 1 comprehensive movement, camera, nav, occlusion, dialogue, and screen-to-world test
+press ESC
+wait 1
+
+# 1. Verify spawn on inn steps
+expect_near 664 780 1
+
+# 2. East movement for 60 ticks (72 px/s -> 72 px)
+mark
+hold D 60
+expect_moved_min 70
+expect_near 736 780 2
+
+# 3. Diagonal W+D for 60 ticks (normalized 72 px/s -> +50.9, -50.9)
+mark
+hold W+D 60
+expect_moved_min 70
+expect_near 786.9 729.1 2
+
+# 4. Diagonal S+A for 60 ticks (no snags, returns near 736, 780)
+mark
+hold S+A 60
+expect_moved_min 70
+expect_near 736 780 2
+
+# 5. Walk full road east to village edge with keyboard only
+mark
+hold D 370
+expect_moved_min 400
+shot walk_east
+
+# 6. Return near inn front, then right-click directly behind inn (A* around building)
+rclick_world 664 786
+wait 450
+expect_near 664 786 4
+
+rclick_world 664 718
+wait 300
+expect_near 664 718 4
+expect_occluded true
+
+# 7. Right-click inside solid inn wall -> nearest reachable cell just outside north wall
+rclick_world 664 742
+wait 180
+expect_near 664 732 10
+
+# 8. Walk/route to Odile, open dialogue, then walk away to auto-close
+rclick_world 684 786
+wait 220
+expect_near 684 786 5
+press E
+wait 2
+expect_dialogue open
+hold S 45
+expect_dialogue closed
+
+# 9. Screen-to-world checks across 960x540, 1440x810, and letterboxed 1366x768
+rclick_world 664 786
+wait 200
+expect_near 664 786 2
+# Wait 40 ticks so camera lead settles to 0; cam.topLeft = (424, 651)
+wait 40
+
+window 960 540
+expect_screen_to_world 0 0 424 651 1
+expect_screen_to_world 480 270 664 786 1
+expect_screen_to_world 700 400 774 851 1
+
+window 1440 810
+expect_screen_to_world 300 150 524 701 1
+expect_screen_to_world 720 405 664 786 1
+expect_screen_to_world 1200 600 824 851 1
+
+window 1366 768
+# scale=2, dst=(203, 114, 960, 540)
+expect_screen_to_world 203 114 424 651 1
+expect_screen_to_world 683 384 664 786 1
+expect_screen_to_world 923 514 784 851 1
+
+# Right-click screen (803, 384) -> virt (300, 135) -> world (724, 786)
+rclick_screen 803 384
+wait 120
+expect_near 724 786 4
+
+# Capture F3 debug view for inspection
+press F3
+wait 2
+shot debug_f3
+quit

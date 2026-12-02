@@ -1,0 +1,9 @@
+# Verify loading & migrating a legacy v3 save file via F9
+press ESC
+wait 2
+press F9
+wait 5
+expect_state explore
+expect_mill_restored true
+expect_bakery_open true
+quit

@@ -1,0 +1,62 @@
+# Verify Dungeon Floors 1->2->3, Royal Warden Boss, and Ending!
+press ESC
+wait 2
+
+# 1. Travel to The Hollow Gate (2375, 898) and enter Floor 1: Forgotten Ruins
+rclick_world 1450 920
+wait 750
+rclick_world 2375 898
+wait 850
+expect_near 2375 898 20
+press E
+wait 3
+press 1
+wait 6
+expect_state dungeon
+expect_floor 1
+
+# 2. Clear Floor 1 using Fireball (2) + hold-LMB target closing & Flask (Q)
+press 2
+fight_until_clear 900
+press Q
+fight_until_clear 900
+
+# 3. Descend to Floor 2: The Hollow Depths
+rclick_world 584 240
+wait 450
+press E
+wait 6
+expect_floor 2
+shot v2_dungeon_f2
+
+# 4. Clear Floor 2 (including Vesper Crystal Wyrm)
+press 2
+fight_until_clear 900
+press Q
+fight_until_clear 900
+
+# 5. Descend to Floor 3: The Sealed Chamber!
+rclick_world 620 250
+wait 450
+press E
+wait 6
+expect_floor 3
+shot v2_warden_boss
+
+# 6. Shatter Conduits & Defeat The Royal Warden
+press 2
+fight_until_clear 900
+press Q
+fight_until_clear 900
+press Q
+fight_until_clear 900
+
+# 7. Pull Royal Keystone at Gate Engine (420, 250) -> Ending!
+rclick_world 420 250
+wait 300
+press E
+wait 6
+expect_warden_defeated true
+expect_state ending
+shot v2_ending
+quit

@@ -1,0 +1,26 @@
+# Verify Greyneedle Ridge Route (Courier + Multi-Proj Gem + Upstream Sluice -> Mill Restored + Bakery Open)
+press ESC
+wait 2
+
+# 1. Travel east across bridge, climb Greyneedle Ridge, find Missing Royal Courier (1965, 248)
+rclick_world 1450 920
+wait 750
+rclick_world 1660 560
+wait 450
+rclick_world 1965 262
+wait 650
+expect_near 1965 262 12
+press E
+wait 4
+
+# 2. Take the northern ridge road around the watchtower to Upstream Sluice (1382, 200)
+rclick_world 1850 155
+wait 250
+rclick_world 1404 208
+wait 650
+expect_near 1404 208 16
+press E
+wait 4
+expect_mill_restored true
+expect_bakery_open true
+quit

@@ -1,0 +1,115 @@
+# Test Ridge Route (Courier + Sluice), Dungeon Floors 1->2->3, Warden Boss, and Ending!
+press ESC
+wait 2
+
+# 1. Travel up Greyneedle Ridge to Missing Courier (1965, 248) & Sluice (1382, 200)
+rclick_world 1450 920
+wait 750
+rclick_world 1660 560
+wait 450
+rclick_world 1965 262
+wait 550
+press E
+wait 4
+rclick_world 1396 208
+wait 650
+press E
+wait 4
+expect_mill_restored true
+expect_bakery_open true
+
+# 2. Read Survey Stone near Wend Mill (1366, 1324) before descending
+rclick_world 1660 560
+wait 550
+rclick_world 1366 1340
+wait 850
+press E
+wait 4
+
+# 3. Enter The Hollow Gate -> Floor 1: Forgotten Ruins
+rclick_world 1530 920
+wait 450
+rclick_world 2375 898
+wait 800
+press E
+wait 3
+press 1
+wait 6
+expect_state dungeon
+expect_floor 1
+
+# Fight through Floor 1 using Fireball (2) & Frost Nova (3) + Flask (Q)
+press 2
+hold D 70
+hold SPACE 110
+hold D 140
+hold SPACE 150
+press Q
+hold D 180
+press 3
+hold SPACE 90
+press 2
+hold SPACE 180
+press Q
+hold SPACE 180
+
+# Walk to Floor 1 east exit portal (584, 240) and descend to Floor 2!
+rclick_world 584 240
+wait 220
+press E
+wait 6
+expect_floor 2
+shot v2_dungeon_f2
+
+# Check Floor 2 Royal Maintenance Shortcut & Chest (295, 68)
+rclick_world 295 75
+wait 320
+press E
+wait 4
+
+# Fight through Floor 2 to Boss Wyrm
+rclick_world 470 250
+wait 260
+hold SPACE 160
+press Q
+hold D 90
+press 3
+hold SPACE 90
+press 2
+hold SPACE 220
+press Q
+hold SPACE 220
+
+# Descend to Floor 3: The Sealed Chamber!
+rclick_world 620 250
+wait 200
+press E
+wait 6
+expect_floor 3
+shot v2_warden_boss
+
+# Destroy Conduits & defeat The Royal Warden
+rclick_world 330 120
+wait 220
+hold SPACE 140
+rclick_world 330 380
+wait 280
+hold SPACE 140
+press Q
+rclick_world 440 250
+wait 180
+press 3
+hold SPACE 90
+press 2
+hold SPACE 260
+press Q
+hold SPACE 260
+# Pull the Keystone at Royal Gate Engine (420, 250) -> Ending!
+rclick_world 420 250
+wait 140
+press E
+wait 6
+expect_warden_defeated true
+expect_state ending
+shot v2_ending
+quit

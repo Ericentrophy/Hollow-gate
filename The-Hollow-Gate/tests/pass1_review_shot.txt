@@ -1,0 +1,10 @@
+# Pass 1 visual review shot outside The Tallow Bed Inn
+press ESC
+wait 1
+# Small walk to prove walk gait, then step back and face south ~14px in front & slightly left of doorway
+hold A 9
+hold S 4
+hold S 1
+wait 35
+shot review_outside_inn
+quit
